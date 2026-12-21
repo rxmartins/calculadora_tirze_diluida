@@ -93,6 +93,8 @@
         #syringe-plunger-group {
             cursor: grab;
             touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
         }
         #syringe-plunger-group:hover #plunger-thumb,
         #syringe-plunger-group:hover #plunger-stopper,
@@ -106,9 +108,12 @@
         }
         #syringe-svg {
             touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
         }
         #syringe-barrel-hit {
             cursor: pointer;
+            touch-action: none;
         }
         /* Transição suave de rotação do tambor numérico e botão da caneta descartável */
         #pen-dial-strip, #pen-knurl-lines, #pen-push-button {
@@ -143,7 +148,7 @@
                         <span class="text-2xl font-extrabold tracking-tight logo-metallic">GEN+</span>
                         <span class="text-[11px] font-bold tracking-widest uppercase text-slate-500 dark:text-slate-400">Beauty &amp; Biohacking</span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">Calculadora de Tirzepatida (Já Diluída)</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">Calculadora de Tirzepatida Líquida &amp; Doses em UI</p>
                 </div>
             </div>
 
@@ -293,6 +298,80 @@
                                 <button type="button" data-dose="1.25" data-unit="mg" class="preset-dose px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-100 hover:bg-sky-500 hover:text-white dark:bg-slate-800/90 dark:hover:bg-sky-500 text-slate-700 dark:text-slate-300 transition">1,25 mg</button>
                             </div>
                         </div>
+                        <div class="pt-1">
+                            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                                <span>Ajuste rápido da dose (mg):</span>
+                                <span id="dose-slider-label" class="font-mono text-sky-600 dark:text-sky-400">2,5 mg</span>
+                            </div>
+                            <input id="dose-slider" type="range" min="0.5" max="15" step="0.25" value="2.5" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-slate-200 dark:bg-slate-800 accent-sky-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Escala de Referência: BF% & Titulação -->
+                <div class="rounded-2xl bg-white dark:bg-gen-card border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-500 text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">Escala de Referência: BF% &amp; Titulação</h2>
+                        </div>
+                        <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80" role="group" aria-label="Selecionar sexo para referência de BF%">
+                            <button type="button" data-bf-sex="male" class="bf-sex-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-sky-500 text-white shadow-sm">Masculino</button>
+                            <button type="button" data-bf-sex="female" class="bf-sex-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Feminino</button>
+                        </div>
+                    </div>
+
+                    <!-- Barra Visual Colorida de BF% -->
+                    <div class="mb-3">
+                        <div class="flex h-3.5 w-full rounded-full overflow-hidden border border-slate-200 dark:border-slate-700/80 shadow-inner">
+                            <div class="bg-sky-500" style="width: 18%" title="Essencial / Atleta"></div>
+                            <div class="bg-emerald-500" style="width: 22%" title="Fitness / Saudável"></div>
+                            <div class="bg-yellow-400" style="width: 20%" title="Sobrepeso"></div>
+                            <div class="bg-orange-500" style="width: 20%" title="Obesidade Grau I"></div>
+                            <div class="bg-rose-600" style="width: 20%" title="Obesidade Grau II/III"></div>
+                        </div>
+                        <div id="bf-zones-legend" class="grid grid-cols-5 gap-1 mt-2 text-center text-[10px] leading-tight">
+                            <!-- Preenchido via JS conforme Masculino / Feminino -->
+                        </div>
+                    </div>
+
+                    <!-- Aviso Clínico Responsável -->
+                    <div class="mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-[11px] text-amber-800 dark:text-amber-200 leading-relaxed flex items-start gap-2">
+                        <svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        <p>
+                            <strong>Nota Importante:</strong> A dose de Tirzepatida <strong>não</strong> é calculada diretamente pelo percentual de gordura (BF%). Clinicamente, o protocolo segue uma <strong>titulação gradual</strong> conforme a tolerância individual e sempre sob orientação médica.
+                        </p>
+                    </div>
+
+                    <!-- Escada Interativa de Titulação -->
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2">Protocolo Padrão de Titulação (clique para aplicar a dose):</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button type="button" data-titration="2.5" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-sky-50/90 dark:bg-sky-500/15 border-sky-500 shadow-sm">
+                                <span class="text-[10px] font-semibold uppercase text-sky-600 dark:text-sky-400 block">Semana 1–4</span>
+                                <span class="text-sm font-mono font-extrabold text-sky-700 dark:text-sky-300">2,5 mg</span>
+                            </button>
+                            <button type="button" data-titration="5" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400">
+                                <span class="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block">Semana 5–8</span>
+                                <span class="text-sm font-mono font-extrabold text-slate-800 dark:text-white">5,0 mg</span>
+                            </button>
+                            <button type="button" data-titration="7.5" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400">
+                                <span class="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block">Semana 9–12</span>
+                                <span class="text-sm font-mono font-extrabold text-slate-800 dark:text-white">7,5 mg</span>
+                            </button>
+                            <button type="button" data-titration="10" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400">
+                                <span class="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block">Semana 13–16</span>
+                                <span class="text-sm font-mono font-extrabold text-slate-800 dark:text-white">10,0 mg</span>
+                            </button>
+                            <button type="button" data-titration="12.5" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400">
+                                <span class="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block">Semana 17–20</span>
+                                <span class="text-sm font-mono font-extrabold text-slate-800 dark:text-white">12,5 mg</span>
+                            </button>
+                            <button type="button" data-titration="15" class="titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400">
+                                <span class="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block">Manutenção</span>
+                                <span class="text-sm font-mono font-extrabold text-slate-800 dark:text-white">15,0 mg</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -310,7 +389,7 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Resultado da Aplicação</span>
                         <button id="btn-copy-result" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-sky-200 transition flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                            <span id="copy-label">Copiar para WhatsApp</span>
+                            <span id="copy-label">Copiar Resumo</span>
                         </button>
                     </div>
 
@@ -582,7 +661,26 @@
                 vialMl: 0.5,         // Volume da ampola em mL (ex: 0,5 mL)
                 packCount: 4,        // 1 = Ampola avulsa, 4 = Caixa fechada
                 desiredDose: 2.5,    // Dose desejada
-                doseUnit: 'mg'       // 'mg' ou 'mcg'
+                doseUnit: 'mg',      // 'mg' ou 'mcg'
+                bfSex: 'male'        // 'male' ou 'female'
+            };
+
+            // Faixas de referência de BF% por sexo
+            const BF_RANGES = {
+                male: [
+                    { label: 'Essencial / Atleta', range: '6–13%', color: 'text-sky-600 dark:text-sky-400' },
+                    { label: 'Fitness / Saudável', range: '14–17%', color: 'text-emerald-600 dark:text-emerald-400' },
+                    { label: 'Sobrepeso', range: '18–24%', color: 'text-yellow-600 dark:text-yellow-400' },
+                    { label: 'Obesidade I', range: '25–29%', color: 'text-orange-600 dark:text-orange-400' },
+                    { label: 'Obesidade II/III', range: '≥ 30%', color: 'text-rose-600 dark:text-rose-400' }
+                ],
+                female: [
+                    { label: 'Essencial / Atleta', range: '14–20%', color: 'text-sky-600 dark:text-sky-400' },
+                    { label: 'Fitness / Saudável', range: '21–24%', color: 'text-emerald-600 dark:text-emerald-400' },
+                    { label: 'Sobrepeso', range: '25–31%', color: 'text-yellow-600 dark:text-yellow-400' },
+                    { label: 'Obesidade I', range: '32–37%', color: 'text-orange-600 dark:text-orange-400' },
+                    { label: 'Obesidade II/III', range: '≥ 38%', color: 'text-rose-600 dark:text-rose-400' }
+                ]
             };
 
             // Referências dos elementos do DOM
@@ -591,6 +689,11 @@
                 vialMl: document.getElementById('vial-ml'),
                 desiredDose: document.getElementById('desired-dose'),
                 doseUnit: document.getElementById('dose-unit'),
+                doseSlider: document.getElementById('dose-slider'),
+                doseSliderLabel: document.getElementById('dose-slider-label'),
+                bfSexBtns: document.querySelectorAll('.bf-sex-btn'),
+                bfZonesLegend: document.getElementById('bf-zones-legend'),
+                titrationBtns: document.querySelectorAll('.titration-btn'),
                 syringeBtns: document.querySelectorAll('.syringe-btn'),
                 presetVialBtns: document.querySelectorAll('.preset-vial'),
                 packBtns: document.querySelectorAll('.pack-btn'),
@@ -755,9 +858,9 @@
                 }
             }
 
-            // Atualiza tabela rápida de referência (5, 10, 20, 25, 30, 50 UI)
+            // Atualiza tabela rápida de referência (5, 10, 15, 20, 25, 30, 40, 50 UI)
             function updateReferenceTable(concMgPerMl) {
-                const uiMarks = [5, 10, 20, 25, 30, 50];
+                const uiMarks = [5, 10, 15, 20, 25, 30, 40, 50];
                 let rowsHtml = '';
 
                 uiMarks.forEach(ui => {
@@ -817,6 +920,44 @@
                     btn.className = match
                         ? 'preset-dose px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-500 text-white transition'
                         : 'preset-dose px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-100 hover:bg-sky-500 hover:text-white dark:bg-slate-800/90 dark:hover:bg-sky-500 text-slate-700 dark:text-slate-300 transition';
+                });
+
+                const currentDoseMg = toMg(state.desiredDose, state.doseUnit);
+                els.titrationBtns.forEach(btn => {
+                    const match = Math.abs(Number(btn.dataset.titration) - currentDoseMg) < 0.01;
+                    if (match) {
+                        btn.className = 'titration-btn p-2.5 rounded-xl border-2 text-left transition cursor-pointer bg-sky-50/90 dark:bg-sky-500/15 border-sky-500 shadow-sm';
+                        btn.children[0].className = 'text-[10px] font-semibold uppercase text-sky-600 dark:text-sky-400 block';
+                        btn.children[1].className = 'text-sm font-mono font-extrabold text-sky-700 dark:text-sky-300';
+                    } else {
+                        btn.className = 'titration-btn p-2.5 rounded-xl border text-left transition cursor-pointer bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/80 hover:border-sky-400';
+                        btn.children[0].className = 'text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400 block';
+                        btn.children[1].className = 'text-sm font-mono font-extrabold text-slate-800 dark:text-white';
+                    }
+                });
+
+                if (els.doseSlider && els.doseSliderLabel) {
+                    const clampedSlider = Math.max(0.5, Math.min(15, currentDoseMg || 0.5));
+                    els.doseSlider.value = clampedSlider;
+                    els.doseSliderLabel.textContent = `${formatBR(currentDoseMg, 2)} mg`;
+                }
+            }
+
+            // Renderiza legenda da barra de BF% conforme sexo selecionado
+            function renderBfScale() {
+                const zones = BF_RANGES[state.bfSex] || BF_RANGES.male;
+                els.bfZonesLegend.innerHTML = zones.map(z => `
+                    <div>
+                        <span class="font-bold ${z.color} block">${z.range}</span>
+                        <span class="text-slate-500 dark:text-slate-400 block">${z.label}</span>
+                    </div>
+                `).join('');
+
+                els.bfSexBtns.forEach(btn => {
+                    const isActive = btn.dataset.bfSex === state.bfSex;
+                    btn.className = isActive
+                        ? 'bf-sex-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-sky-500 text-white shadow-sm'
+                        : 'bf-sex-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
                 });
             }
 
@@ -937,86 +1078,103 @@
                 });
             });
 
-            // Interação de arrasto do êmbolo da seringa (Mouse e Touch via Pointer Events)
-            let isDraggingPlunger = false;
-            const SYRINGE_START_X = 77;
-            const SYRINGE_BARREL_WIDTH = 258;
+            // Listener do slider de dose (mg)
+            els.doseSlider.addEventListener('input', (e) => {
+                state.desiredDose = parseFloat(e.target.value) || 0;
+                state.doseUnit = 'mg';
+                els.desiredDose.value = state.desiredDose;
+                els.doseUnit.value = 'mg';
+                calculateAll();
+            });
 
-            function getSvgPointX(clientX) {
-                const pt = els.syringeSvg.createSVGPoint();
-                pt.x = clientX;
-                pt.y = 0;
-                const ctm = els.syringeSvg.getScreenCTM();
-                if (!ctm) return SYRINGE_START_X;
-                return pt.matrixTransform(ctm.inverse()).x;
+            // Listeners do seletor de sexo para referência de BF%
+            els.bfSexBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.bfSex = btn.dataset.bfSex;
+                    renderBfScale();
+                });
+            });
+
+            // Listeners dos botões da escada de titulação
+            els.titrationBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.desiredDose = Number(btn.dataset.titration);
+                    state.doseUnit = 'mg';
+                    els.desiredDose.value = state.desiredDose;
+                    els.doseUnit.value = 'mg';
+                    calculateAll();
+                });
+            });
+
+            // Interação de Arrasto (Drag) do Êmbolo e Clique no Corpo da Seringa
+            // Converte clientX para coordenadas do viewBox SVG (0..440) sem depender de getScreenCTM()
+            let isDragging = false;
+
+            function getSvgX(clientX) {
+                const rect = els.syringeSvg.getBoundingClientRect();
+                if (!rect.width) return 77;
+                return (clientX - rect.left) * (440 / rect.width);
             }
 
-            function applyDragFromClientX(clientX) {
+            function updateDoseFromClientX(clientX) {
+                const svgX = getSvgX(clientX);
+                const startX = 77;
+                const barrelWidth = 258;
+                const ratio = Math.max(0, Math.min(1, (svgX - startX) / barrelWidth));
+                const rawUI = ratio * state.syringeMaxUI;
+
+                // Passo de arredondamento suave (0,5 UI para seringas menores, 1 UI para 100 UI)
+                const stepUI = state.syringeMaxUI <= 50 ? 0.5 : 1;
+                const targetUI = Math.round(rawUI / stepUI) * stepUI;
+                const targetMl = targetUI / 100;
+
                 const concMgPerMl = state.vialMl > 0 ? (state.vialMg / state.vialMl) : 0;
                 if (concMgPerMl <= 0) return;
 
-                const svgX = getSvgPointX(clientX);
-                const clampedX = Math.max(SYRINGE_START_X, Math.min(SYRINGE_START_X + SYRINGE_BARREL_WIDTH, svgX));
-                const ratio = (clampedX - SYRINGE_START_X) / SYRINGE_BARREL_WIDTH;
-
-                // Passo fino: 0,5 UI para seringa de 30 UI e 1 UI para seringas de 50/100 UI
-                const rawUI = ratio * state.syringeMaxUI;
-                const step = state.syringeMaxUI === 30 ? 0.5 : 1;
-                const snappedUI = Math.round(rawUI / step) * step;
-
-                const newVolMl = snappedUI / 100;
-                const newDoseMg = newVolMl * concMgPerMl;
-
-                if (state.doseUnit === 'mcg') {
-                    const newDoseMcg = Math.round(newDoseMg * 1000);
-                    state.desiredDose = newDoseMcg;
-                    els.desiredDose.value = newDoseMcg > 0 ? newDoseMcg : '';
-                } else {
-                    const roundedMg = Number(newDoseMg.toFixed(3));
-                    state.desiredDose = roundedMg;
-                    els.desiredDose.value = roundedMg > 0 ? roundedMg : '';
-                }
-
+                const newDoseMg = Number((targetMl * concMgPerMl).toFixed(2));
+                state.desiredDose = newDoseMg;
+                state.doseUnit = 'mg';
+                els.desiredDose.value = newDoseMg;
+                els.doseUnit.value = 'mg';
                 calculateAll();
             }
 
-            function startPlungerDrag(e) {
-                isDraggingPlunger = true;
+            function onPointerDown(e) {
+                isDragging = true;
                 els.syringeSvg.classList.add('is-dragging');
                 if (els.syringeSvg.setPointerCapture && e.pointerId !== undefined) {
                     try {
                         els.syringeSvg.setPointerCapture(e.pointerId);
                     } catch (_) {
-                        // Ignora caso o navegador não suporte captura para este tipo de evento
+                        // Fallback silencioso se o navegador/iframe não suportar captura
                     }
                 }
-                applyDragFromClientX(e.clientX);
+                updateDoseFromClientX(e.clientX);
             }
 
-            function movePlungerDrag(e) {
-                if (!isDraggingPlunger) return;
-                e.preventDefault();
-                applyDragFromClientX(e.clientX);
+            function onPointerMove(e) {
+                if (!isDragging) return;
+                updateDoseFromClientX(e.clientX);
             }
 
-            function endPlungerDrag(e) {
-                if (!isDraggingPlunger) return;
-                isDraggingPlunger = false;
+            function onPointerUp(e) {
+                if (!isDragging) return;
+                isDragging = false;
                 els.syringeSvg.classList.remove('is-dragging');
-                if (els.syringeSvg.releasePointerCapture && e.pointerId !== undefined) {
+                if (els.syringeSvg.releasePointerCapture && e && e.pointerId !== undefined) {
                     try {
                         els.syringeSvg.releasePointerCapture(e.pointerId);
                     } catch (_) {
-                        // Ignora caso já liberado
+                        // Ignora caso já tenha sido liberado
                     }
                 }
             }
 
-            els.syringePlunger.addEventListener('pointerdown', startPlungerDrag);
-            els.syringeBarrelHit.addEventListener('pointerdown', startPlungerDrag);
-            els.syringeSvg.addEventListener('pointermove', movePlungerDrag);
-            els.syringeSvg.addEventListener('pointerup', endPlungerDrag);
-            els.syringeSvg.addEventListener('pointercancel', endPlungerDrag);
+            els.syringePlunger.addEventListener('pointerdown', onPointerDown);
+            els.syringeSvg.addEventListener('pointerdown', onPointerDown);
+            window.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', onPointerUp);
+            window.addEventListener('pointercancel', onPointerUp);
 
             // Alternar tema Claro / Escuro
             els.btnTheme.addEventListener('click', () => {
@@ -1082,7 +1240,7 @@
                     document.execCommand('copy');
                     els.copyLabel.textContent = 'Copiado!';
                     setTimeout(() => {
-                        els.copyLabel.textContent = 'Copiar para WhatsApp';
+                        els.copyLabel.textContent = 'Copiar Resumo';
                     }, 2000);
                 } catch (e) {
                     console.error('Falha ao copiar', e);
@@ -1093,6 +1251,7 @@
             // Inicialização
             buildPenDialStrip();
             renderSyringeScale(state.syringeMaxUI);
+            renderBfScale();
             calculateAll();
         })();
     </script>
